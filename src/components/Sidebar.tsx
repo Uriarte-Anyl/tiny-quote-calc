@@ -26,21 +26,18 @@ export default function Sidebar({ page, savedCount, onPageChange }: Props) {
       sx={{
         width: { xs: "100%", md: 240 },
         flexShrink: 0,
-        backgroundColor: "white",
+        backgroundColor: "transparent",
         borderRight: { md: "1px solid" },
         borderBottom: { xs: "1px solid", md: "none" },
         borderColor: { xs: "divider", md: "divider" },
-        padding: 2,
+        padding: 2.5,
       }}
     >
-      <Typography variant="h6" sx={{ fontWeight: 700, marginBottom: 2 }}>
-        QuoteDesk
-      </Typography>
       <List disablePadding>
         <ListItemButton
           selected={page === "newQuote"}
           onClick={() => onPageChange("newQuote")}
-          sx={{ borderRadius: "8px" }}
+          sx={{ borderRadius: "4px" }}
         >
           <ListItemIcon sx={{ minWidth: 36 }}>
             <RequestQuoteOutlinedIcon fontSize="small" />

@@ -20,7 +20,7 @@ export default function StatCards({ itemCount, subtotal, discount }: Props) {
     <Box
       sx={{
         display: "grid",
-        gap: 2,
+        gap: 1.5,
         gridTemplateColumns: { xs: "1fr 1fr", lg: "repeat(4, 1fr)" },
       }}
     >
@@ -31,7 +31,12 @@ export default function StatCards({ itemCount, subtotal, discount }: Props) {
               {stat.label}
             </Typography>
             <Typography
-              sx={{ fontFamily: monoFont, fontSize: 24, fontWeight: 600 }}
+              sx={{
+                fontFamily: monoFont,
+                fontSize: 14,
+                fontWeight: 600,
+                marginTop: 1,
+              }}
             >
               {stat.value}
             </Typography>

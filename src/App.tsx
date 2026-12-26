@@ -75,10 +75,6 @@ export default function App() {
         sx={{ flexGrow: 1, minWidth: 0, padding: { xs: 2, md: 4 } }}
       >
         <Stack spacing={3}>
-          <Typography variant="h5" sx={{ fontWeight: 700 }}>
-            {page === "newQuote" ? "New quote" : "Saved quotes"}
-          </Typography>
-
           {page === "newQuote" && (
             <>
               <StatCards
