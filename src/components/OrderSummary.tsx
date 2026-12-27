@@ -1,14 +1,9 @@
-import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
-import {
-  Button,
-  Card,
-  CardContent,
-  Divider,
-  LinearProgress,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Save } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
 import { discountMinimum, formatPeso } from "../utils/quoteCalculations";
 
 type Props = {
@@ -32,54 +27,45 @@ export default function OrderSummary(props: Props) {
   }
 
   return (
-    <Card>
-      <CardContent>
-        <Stack spacing={2}>
-          <Typography variant="h6">Order summary</Typography>
+    <Card className="shadow-xs">
+      <CardContent className="space-y-4">
+        <h2 className="text-sm font-semibold">Order summary</h2>
 
-          {props.lines.length === 0 && (
-            <Typography color="text.secondary">
-              Enter a quantity to start.
-            </Typography>
-          )}
+        {props.lines.length === 0 && (
+          <p className="text-muted-foreground text-sm">
+            Enter a quantity to start.
+          </p>
+        )}
 
-          {props.lines.map((line) => (
-            <Stack
-              key={line.id}
-              direction="row"
-              sx={{ justifyContent: "space-between" }}
-            >
-              <Typography variant="body2">
-                {line.quantity} x {line.name}
-              </Typography>
-              <Typography variant="body2">{formatPeso(line.amount)}</Typography>
-            </Stack>
-          ))}
+        {props.lines.map((line) => (
+          <div key={line.id} className="flex justify-between text-sm">
+            <span>
+              {line.quantity} x {line.name}
+            </span>
+            <span className="font-mono">{formatPeso(line.amount)}</span>
+          </div>
+        ))}
 
-          <Divider />
-          <Typography variant="body2" color="text.secondary">
-            {discountMessage}
-          </Typography>
-          <LinearProgress variant="determinate" value={progress} />
-          <Typography variant="h5" sx={{ fontWeight: 700 }}>
-            Total: {formatPeso(props.subtotal - props.discount)}
-          </Typography>
+        <Separator />
+        <p className="text-muted-foreground text-xs">{discountMessage}</p>
+        <Progress value={progress} />
+        <p className="text-lg font-semibold">
+          Total: {formatPeso(props.subtotal - props.discount)}
+        </p>
 
-          <TextField
-            label="Customer name"
-            size="small"
-            value={props.customerName}
-            onChange={(event) => props.onCustomerNameChange(event.target.value)}
-          />
-          <Button
-            variant="contained"
-            startIcon={<SaveOutlinedIcon />}
-            disabled={props.lines.length === 0}
-            onClick={props.onSave}
-          >
-            Save quote
-          </Button>
-        </Stack>
+        <Input
+          placeholder="Customer name"
+          aria-label="Customer name"
+          value={props.customerName}
+          onChange={(event) => props.onCustomerNameChange(event.target.value)}
+        />
+        <Button
+          className="w-full"
+          disabled={props.lines.length === 0}
+          onClick={props.onSave}
+        >
+          <Save /> Save quote
+        </Button>
       </CardContent>
     </Card>
   );

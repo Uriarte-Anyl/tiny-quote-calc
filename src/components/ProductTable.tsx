@@ -1,29 +1,24 @@
-import BorderColorOutlinedIcon from "@mui/icons-material/BorderColorOutlined";
-import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
-import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
+import { FileText, Folder, Highlighter, NotebookPen, Pen } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import {
-  Card,
-  Stack,
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
+  TableHeader,
   TableRow,
-  TextField,
-} from "@mui/material";
+} from "@/components/ui/table";
 import type { Product, Quantities } from "../types";
 import { formatPeso } from "../utils/quoteCalculations";
 
 // The number is the product id from data/products.ts
-const productIcons: Record<number, typeof EditOutlinedIcon> = {
-  1: EditOutlinedIcon,
-  2: MenuBookOutlinedIcon,
-  3: FolderOutlinedIcon,
-  4: BorderColorOutlinedIcon,
-  5: DescriptionOutlinedIcon,
+const productIcons: Record<number, typeof Pen> = {
+  1: Pen,
+  2: NotebookPen,
+  3: Folder,
+  4: Highlighter,
+  5: FileText,
 };
 
 type Props = {
@@ -44,51 +39,42 @@ export default function ProductTable({
   }
 
   return (
-    <Card>
-      <TableContainer>
+    <Card className="shadow-xs">
+      <CardContent>
         <Table>
-          <TableHead>
+          <TableHeader>
             <TableRow>
-              <TableCell>PRODUCT</TableCell>
-              <TableCell align="right">PRICE</TableCell>
-              <TableCell align="right">QUANTITY</TableCell>
+              <TableHead>Product</TableHead>
+              <TableHead className="text-right">Price</TableHead>
+              <TableHead className="text-right">Quantity</TableHead>
             </TableRow>
-          </TableHead>
+          </TableHeader>
           <TableBody>
             {products.map((product) => {
-              const Icon = productIcons[product.id] || DescriptionOutlinedIcon;
+              const Icon = productIcons[product.id] || FileText;
 
               return (
-                <TableRow key={product.id} hover>
-                  <TableCell>
-                    <Stack
-                      direction="row"
-                      spacing={1.5}
-                      sx={{ alignItems: "center" }}
-                    >
-                      <Icon color="primary" fontSize="small" />
-                      <span>{product.name}</span>
-                    </Stack>
+                <TableRow key={product.id}>
+                  <TableCell className="py-3">
+                    <div className="flex items-center gap-3">
+                      <Icon size={16} className="text-secondary" />
+                      {product.name}
+                    </div>
                   </TableCell>
-                  <TableCell align="right">
+                  <TableCell className="text-right font-mono">
                     {formatPeso(product.price)}
                   </TableCell>
-                  <TableCell align="right">
-                    <TextField
+                  <TableCell>
+                    <Input
                       type="number"
-                      size="small"
+                      min={0}
                       placeholder="0"
+                      aria-label={product.name + " quantity"}
+                      className="ml-auto w-20"
                       value={quantities[product.id] || ""}
                       onChange={(event) =>
                         handleChange(product.id, event.target.value)
                       }
-                      slotProps={{
-                        htmlInput: {
-                          min: 0,
-                          "aria-label": product.name + " quantity",
-                        },
-                      }}
-                      sx={{ width: 90 }}
                     />
                   </TableCell>
                 </TableRow>
@@ -96,7 +82,7 @@ export default function ProductTable({
             })}
           </TableBody>
         </Table>
-      </TableContainer>
+      </CardContent>
     </Card>
   );
 }

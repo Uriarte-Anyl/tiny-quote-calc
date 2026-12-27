@@ -1,14 +1,5 @@
-import FolderOpenOutlinedIcon from "@mui/icons-material/FolderOpenOutlined";
-import RequestQuoteOutlinedIcon from "@mui/icons-material/RequestQuoteOutlined";
-import {
-  Box,
-  Chip,
-  List,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
-  Typography,
-} from "@mui/material";
+import { FilePlus2, FolderOpen } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export type Page = "newQuote" | "savedQuotes";
 
@@ -19,43 +10,30 @@ type Props = {
 };
 
 export default function Sidebar({ page, savedCount, onPageChange }: Props) {
+  const baseStyle =
+    "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm";
+  const activeStyle = baseStyle + " bg-white/10 font-semibold";
+  const inactiveStyle = baseStyle + " opacity-70 hover:bg-white/5";
+
   return (
-    // xs = phone screens, md = wider screens
-    <Box
-      component="nav"
-      sx={{
-        width: { xs: "100%", md: 240 },
-        flexShrink: 0,
-        backgroundColor: "transparent",
-        borderRight: { md: "1px solid" },
-        borderBottom: { xs: "1px solid", md: "none" },
-        borderColor: { xs: "divider", md: "divider" },
-        padding: 2.5,
-      }}
-    >
-      <List disablePadding>
-        <ListItemButton
-          selected={page === "newQuote"}
+    <nav className="bg-secondary text-secondary-foreground p-5 md:w-60 md:shrink-0">
+      <p className="mb-8 text-base font-semibold">QuoteDesk</p>
+
+      <div className="space-y-1">
+        <button
+          className={page === "newQuote" ? activeStyle : inactiveStyle}
           onClick={() => onPageChange("newQuote")}
-          sx={{ borderRadius: "4px" }}
         >
-          <ListItemIcon sx={{ minWidth: 36 }}>
-            <RequestQuoteOutlinedIcon fontSize="small" />
-          </ListItemIcon>
-          <ListItemText primary="New quote" />
-        </ListItemButton>
-        <ListItemButton
-          selected={page === "savedQuotes"}
+          <FilePlus2 size={16} /> New quote
+        </button>
+        <button
+          className={page === "savedQuotes" ? activeStyle : inactiveStyle}
           onClick={() => onPageChange("savedQuotes")}
-          sx={{ borderRadius: "8px" }}
         >
-          <ListItemIcon sx={{ minWidth: 36 }}>
-            <FolderOpenOutlinedIcon fontSize="small" />
-          </ListItemIcon>
-          <ListItemText primary="Saved quotes" />
-          <Chip label={savedCount} size="small" />
-        </ListItemButton>
-      </List>
-    </Box>
+          <FolderOpen size={16} /> Saved quotes
+          <Badge className="ml-auto">{savedCount}</Badge>
+        </button>
+      </div>
+    </nav>
   );
 }

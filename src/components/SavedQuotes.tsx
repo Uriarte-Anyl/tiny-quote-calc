@@ -1,28 +1,28 @@
+import { Card, CardContent } from "@/components/ui/card";
 import {
-  Card,
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
+  TableHeader,
   TableRow,
-} from "@mui/material";
+} from "@/components/ui/table";
 import type { SavedQuote } from "../types";
 import { formatPeso } from "../utils/quoteCalculations";
 
 export default function SavedQuotes({ quotes }: { quotes: SavedQuote[] }) {
   return (
-    <Card>
-      <TableContainer>
+    <Card className="shadow-xs">
+      <CardContent>
         <Table>
-          <TableHead>
+          <TableHeader>
             <TableRow>
-              <TableCell>CUSTOMER</TableCell>
-              <TableCell>ITEMS</TableCell>
-              <TableCell>SAVED</TableCell>
-              <TableCell align="right">TOTAL</TableCell>
+              <TableHead>Customer</TableHead>
+              <TableHead>Items</TableHead>
+              <TableHead>Saved</TableHead>
+              <TableHead className="text-right">Total</TableHead>
             </TableRow>
-          </TableHead>
+          </TableHeader>
           <TableBody>
             {quotes.length === 0 && (
               <TableRow>
@@ -30,16 +30,20 @@ export default function SavedQuotes({ quotes }: { quotes: SavedQuote[] }) {
               </TableRow>
             )}
             {quotes.map((quote) => (
-              <TableRow key={quote.id} hover>
+              <TableRow key={quote.id}>
                 <TableCell>{quote.customerName}</TableCell>
-                <TableCell>{quote.items.join(", ")}</TableCell>
+                <TableCell className="whitespace-normal">
+                  {quote.items.join(", ")}
+                </TableCell>
                 <TableCell>{quote.savedAt}</TableCell>
-                <TableCell align="right">{formatPeso(quote.total)}</TableCell>
+                <TableCell className="text-right font-mono">
+                  {formatPeso(quote.total)}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
-      </TableContainer>
+      </CardContent>
     </Card>
   );
 }

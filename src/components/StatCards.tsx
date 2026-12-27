@@ -1,5 +1,4 @@
-import { Box, Card, CardContent, Typography } from "@mui/material";
-import { monoFont } from "../theme";
+import { Card, CardContent } from "@/components/ui/card";
 import { formatPeso } from "../utils/quoteCalculations";
 
 type Props = {
@@ -17,32 +16,15 @@ export default function StatCards({ itemCount, subtotal, discount }: Props) {
   ];
 
   return (
-    <Box
-      sx={{
-        display: "grid",
-        gap: 1.5,
-        gridTemplateColumns: { xs: "1fr 1fr", lg: "repeat(4, 1fr)" },
-      }}
-    >
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
       {stats.map((stat) => (
-        <Card key={stat.label}>
+        <Card key={stat.label} className="shadow-xs">
           <CardContent>
-            <Typography variant="body2" color="text.secondary">
-              {stat.label}
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: monoFont,
-                fontSize: 14,
-                fontWeight: 600,
-                marginTop: 1,
-              }}
-            >
-              {stat.value}
-            </Typography>
+            <p className="text-muted-foreground text-xs">{stat.label}</p>
+            <p className="mt-2 font-mono text-lg font-semibold">{stat.value}</p>
           </CardContent>
         </Card>
       ))}
-    </Box>
+    </div>
   );
 }
