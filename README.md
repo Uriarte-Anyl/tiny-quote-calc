@@ -1,32 +1,75 @@
-# React + TypeScript + Vite
+# QuoteDesk
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A lightweight quote calculator for sales teams. Pick products, set quantities and watch the total update as you go. Everything runs in the browser, with no backend or database.
 
-Currently, two official plugins are available:
+**Live demo:** `https://Uriarte-Anyl.github.io/tiny-quote-calc/`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+### Quote building
+- Catalog of 10 NVIDIA products with prices in US dollars
+- Type a quantity or use the add and remove buttons
+- Clear a product's quantity in one click
+- Limit of 10,000 units per product
+- Unavailable products are clearly marked and cannot be added
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Totals and discount
+- Live line amounts, subtotal, discount and total
+- 10% discount on orders of 100 units or more, counted across all products
+- Progress bar showing how close the order is to the discount
+- Summary section anchored to the bottom of the screen
 
-## Expanding the Oxlint configuration
+### Finding products
+- Filter by availability: all, available or unavailable
+- Sort by price: low to high, high to low or default order
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### Saved quotes
+- Save a quote with the customer's name
+- View saved quotes with their items, date and total
+- Quotes survive a page refresh and are cleared when the browser tab is closed
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### Interface
+- Admin-panel layout with a collapsible sidebar
+- Fixed table column widths, so the layout stays steady as amounts grow
+- Greyed-out controls (such as Print, Send and Reports) are visual placeholders
+
+> Product prices and availability are sample data.
+
+## Built with
+
+- React and TypeScript
+- Vite
+- Tailwind CSS and shadcn/ui
+- Lucide icons
+- Oxlint
+- GitHub Pages
+
+## Getting started
+
+You need [Node.js](https://nodejs.org) installed.
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the local development server |
+| `npm run build` | Type-checks and builds the app |
+| `npm run preview` | Previews the built app |
+| `npm run lint` | Checks the code with Oxlint |
+| `npm run deploy` | Builds and publishes to GitHub Pages |
+
+## Project structure
+
+```
+src/
+  components/   Interface sections (sidebar, header, table, summary, saved quotes)
+  data/         Product list
+  utils/        Calculations, filtering and quote storage
+  types.ts      Shared data types
+  App.tsx       Main app and state
+```
