@@ -1,10 +1,10 @@
 import { useState } from "react";
 import OrderSummary from "./components/OrderSummary";
 import ProductTable from "./components/ProductTable";
+import QuoteHeader from "./components/QuoteHeader";
 import SavedQuotes from "./components/SavedQuotes";
 import Sidebar from "./components/Sidebar";
 import type { Page } from "./components/Sidebar";
-import StatCards from "./components/StatCards";
 import { products } from "./data/products";
 import type { Quantities, SavedQuote } from "./types";
 import {
@@ -24,7 +24,10 @@ export default function App() {
   const lines = getOrderLines(products, quantities);
   const itemCount = calculateItemCount(products, quantities);
   const subtotal = calculateSubtotal(products, quantities);
-  const discount = calculateDiscount(subtotal);
+  const discount = calculateDiscount(subtotal, itemCount);
+
+  // Example result: Q-0001
+  const quoteNumber = "Q-" + String(savedQuotes.length + 1).padStart(4, "0");
 
   function changeQuantity(productId: number, quantity: number) {
     // Copy the old quantities (...), then update one product
@@ -56,40 +59,29 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
-      <Sidebar
-        page={page}
-        savedCount={savedQuotes.length}
-        onPageChange={setPage}
-      />
+    <div className="bg-background flex min-h-screen flex-col md:flex-row">
+      <Sidebar page={page} onPageChange={setPage} />
 
-      <main className="min-w-0 flex-1 space-y-8 p-5 md:p-10">
-        <h1 className="text-lg font-semibold">
-          {page === "newQuote" ? "New quote" : "Saved quotes"}
-        </h1>
-
+      <main className="bg-card m-2 min-w-0 flex-1 rounded-lg border shadow-xs">
         {page === "newQuote" && (
           <>
-            <StatCards
+            <QuoteHeader
+              quoteNumber={quoteNumber}
+              customerName={customerName}
+              canSave={lines.length > 0}
+              onCustomerNameChange={setCustomerName}
+              onSave={saveQuote}
+            />
+            <ProductTable
+              products={products}
+              quantities={quantities}
+              onQuantityChange={changeQuantity}
+            />
+            <OrderSummary
               itemCount={itemCount}
               subtotal={subtotal}
               discount={discount}
             />
-            <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
-              <ProductTable
-                products={products}
-                quantities={quantities}
-                onQuantityChange={changeQuantity}
-              />
-              <OrderSummary
-                lines={lines}
-                subtotal={subtotal}
-                discount={discount}
-                customerName={customerName}
-                onCustomerNameChange={setCustomerName}
-                onSave={saveQuote}
-              />
-            </div>
           </>
         )}
 

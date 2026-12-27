@@ -1,72 +1,46 @@
-import { Save } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
-import { discountMinimum, formatPeso } from "../utils/quoteCalculations";
+import { discountMinimumUnits, formatMoney } from "../utils/quoteCalculations";
 
 type Props = {
-  lines: { id: number; name: string; quantity: number; amount: number }[];
+  itemCount: number;
   subtotal: number;
   discount: number;
-  customerName: string;
-  onCustomerNameChange: (name: string) => void;
-  onSave: () => void;
 };
 
-export default function OrderSummary(props: Props) {
+export default function OrderSummary({ itemCount, subtotal, discount }: Props) {
   // The progress bar accepts 0 to 100 only
-  const progress = Math.min(100, (props.subtotal / discountMinimum) * 100);
+  const progress = Math.min(100, (itemCount / discountMinimumUnits) * 100);
 
   let discountMessage = "10% discount applied";
 
-  if (props.subtotal < discountMinimum) {
+  if (itemCount < discountMinimumUnits) {
     discountMessage =
-      formatPeso(discountMinimum - props.subtotal) + " more to get 10% off";
+      discountMinimumUnits - itemCount + " more units to get 10% off";
   }
 
   return (
-    <Card className="shadow-xs">
-      <CardContent className="space-y-4">
-        <h2 className="text-sm font-semibold">Order summary</h2>
-
-        {props.lines.length === 0 && (
-          <p className="text-muted-foreground text-sm">
-            Enter a quantity to start.
-          </p>
-        )}
-
-        {props.lines.map((line) => (
-          <div key={line.id} className="flex justify-between text-sm">
-            <span>
-              {line.quantity} x {line.name}
-            </span>
-            <span className="font-mono">{formatPeso(line.amount)}</span>
-          </div>
-        ))}
-
-        <Separator />
-        <p className="text-muted-foreground text-xs">{discountMessage}</p>
+    <section className="bg-card sticky bottom-0 z-10 flex flex-col justify-between gap-3 border-t px-6 py-3 shadow-xs md:flex-row">
+      <div className="w-full max-w-xs space-y-3">
+        <Badge variant="secondary">{itemCount} units</Badge>
         <Progress value={progress} />
-        <p className="text-lg font-semibold">
-          Total: {formatPeso(props.subtotal - props.discount)}
-        </p>
+        <p className="text-muted-foreground text-xs">{discountMessage}</p>
+      </div>
 
-        <Input
-          placeholder="Customer name"
-          aria-label="Customer name"
-          value={props.customerName}
-          onChange={(event) => props.onCustomerNameChange(event.target.value)}
-        />
-        <Button
-          className="w-full"
-          disabled={props.lines.length === 0}
-          onClick={props.onSave}
-        >
-          <Save /> Save quote
-        </Button>
-      </CardContent>
-    </Card>
+      <div className="w-full max-w-xs space-y-2 text-sm">
+        <div className="flex justify-between">
+          <span>Subtotal</span>
+          <span className="font-mono">{formatMoney(subtotal)}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Discount</span>
+          <span className="font-mono">{formatMoney(discount)}</span>
+        </div>
+        <div className="flex justify-between border-t pt-2 text-lg font-semibold">
+          <span>Total</span>
+          <span className="font-mono">{formatMoney(subtotal - discount)}</span>
+        </div>
+      </div>
+    </section>
   );
 }

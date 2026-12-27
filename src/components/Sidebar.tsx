@@ -1,39 +1,81 @@
-import { FilePlus2, FolderOpen } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import {
+  BarChart3,
+  Calendar,
+  FilePlus2,
+  FolderOpen,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  Users,
+} from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 export type Page = "newQuote" | "savedQuotes";
 
 type Props = {
   page: Page;
-  savedCount: number;
   onPageChange: (page: Page) => void;
 };
 
-export default function Sidebar({ page, savedCount, onPageChange }: Props) {
-  const baseStyle =
-    "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm";
-  const activeStyle = baseStyle + " bg-white/10 font-semibold";
-  const inactiveStyle = baseStyle + " opacity-70 hover:bg-white/5";
+export default function Sidebar({ page, onPageChange }: Props) {
+  const [isOpen, setIsOpen] = useState(true);
+
+  const menuItems = [
+    { label: "New quote", icon: FilePlus2, page: "newQuote" as const },
+    { label: "Saved quotes", icon: FolderOpen, page: "savedQuotes" as const },
+    // Items without a page are greyed out, visual only
+    { label: "Customers", icon: Users },
+    { label: "Reports", icon: BarChart3 },
+    { label: "Calendar", icon: Calendar },
+    { label: "Settings", icon: Settings },
+  ];
+
+  let navStyle = "flex gap-2 p-3 transition-all ";
+
+  if (isOpen) {
+    navStyle = navStyle + "flex-col md:w-52";
+  } else {
+    navStyle = navStyle + "items-center md:w-14 md:flex-col";
+  }
 
   return (
-    <nav className="bg-secondary text-secondary-foreground p-5 md:w-60 md:shrink-0">
-      <p className="mb-8 text-base font-semibold">QuoteDesk</p>
-
-      <div className="space-y-1">
-        <button
-          className={page === "newQuote" ? activeStyle : inactiveStyle}
-          onClick={() => onPageChange("newQuote")}
+    <nav className={navStyle}>
+      <div className="flex items-center justify-between gap-2 md:mb-4">
+        {isOpen && <span className="px-2 text-sm font-semibold">QD</span>}
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
+          onClick={() => setIsOpen(!isOpen)}
         >
-          <FilePlus2 size={16} /> New quote
-        </button>
-        <button
-          className={page === "savedQuotes" ? activeStyle : inactiveStyle}
-          onClick={() => onPageChange("savedQuotes")}
-        >
-          <FolderOpen size={16} /> Saved quotes
-          <Badge className="ml-auto">{savedCount}</Badge>
-        </button>
+          {isOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
+        </Button>
       </div>
+
+      {menuItems.map((item) => {
+        const Icon = item.icon;
+
+        return (
+          <Button
+            key={item.label}
+            variant={item.page === page ? "secondary" : "ghost"}
+            size={isOpen ? "default" : "icon"}
+            className={isOpen ? "justify-start" : ""}
+            title={item.label}
+            aria-label={item.label}
+            disabled={!item.page}
+            onClick={() => {
+              if (item.page) {
+                onPageChange(item.page);
+              }
+            }}
+          >
+            <Icon />
+            {isOpen && item.label}
+          </Button>
+        );
+      })}
     </nav>
   );
 }
